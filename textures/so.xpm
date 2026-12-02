@@ -1,0 +1,10 @@
+/* XPM */
+static char *so_xpm[] = {
+"4 4 2 1",
+"a c #3498DB",
+"b c #2980B9",
+"abab",
+"baba",
+"abab",
+"baba"
+};

@@ -1,24 +1,6 @@
 #include "cub3d.h"
 
-void error_exit(const char *message, t_game *game, char *line)
-{
-	printf("Error\n%s\n", message);
-	if (line)
-        free(line);
-    if (game->tex.no_path)
-        free(game->tex.no_path);
-    if (game->tex.so_path)
-        free(game->tex.so_path);
-    if (game->tex.we_path)
-        free(game->tex.we_path);
-    if (game->tex.ea_path)
-        free(game->tex.ea_path);
-	if (game->map.raw_data)
-        free(game->map.raw_data);
-    if (game->map.grid)
-        free_matrix(game->map.grid);
-	exit(1);
-}
+
 void process_line(t_game *game, char *line)
 {
     int i;
@@ -38,8 +20,8 @@ void process_line(t_game *game, char *line)
 	color_status = check_color(game, &line[i]);
     if (color_status == 1)
         return ;    
-	if (color_status == -1)
-		error_exit("Invalid color format or value.", game, line);
+    if (color_status == -1)
+        error_exit("Invalid color format or value.", game, line);
     if (all_configs_are_loaded(game))
         append_to_map_grid(game, line);
     else
@@ -87,7 +69,7 @@ static void parse_map(t_game *game, int fd)
     free_matrix(map_copy);
 }
 
-static void parse_cub(t_game *game, char *filename)
+void parse_cub(t_game *game, char *filename)
 {
     int fd;
 
@@ -105,26 +87,5 @@ static void parse_cub(t_game *game, char *filename)
     parse_map(game, fd);
     close(fd);
 }
-static void init_struct(t_game *game)
-{
-	ft_bzero(game, sizeof(t_game));
-	game->tex.floor_color = -1;  
-	game->tex.ceiling_color = -1;
-	game->map.raw_data = NULL;
-	game->map.grid = NULL;
-}
 
-int	main (int argc, char **argv)
-{
-	if(argc != 2)
-	{
-		printf("Error\nInvalid number of arguments.\n");
-		return 1;
-	}
-	t_game game;
-	init_struct(&game);
-	parse_cub(&game, argv[1]);
-	//init_mlx(&game);
-	//start_game(&game);
-	return 0;
-}
+

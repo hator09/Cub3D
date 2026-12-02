@@ -2,6 +2,7 @@
 # define CUB3D_H
 
 # include <stdlib.h>
+# include <stdio.h>
 # include <unistd.h>
 # include <math.h>
 # include <fcntl.h>
@@ -43,7 +44,7 @@ typedef struct s_tex
 typedef struct s_map
 {
     char    **grid;
-    char    **raw_data;
+    char    *raw_data;
     int     width;
     int     height;
     char    p_dir;      /* 'N', 'S', 'E' o 'W' */
@@ -107,6 +108,7 @@ int check_file_extension(const char *filepath, const char *extension);
 void process_line(t_game *game, char *line);
 int check_color(t_game *game, char *line);
 int check_texture(t_game *game, char *line);
+void parse_cub(t_game *game, char *filename);
 
 char    *extract_path(char *line);
 int    extract_color(t_game *game, char *line, char type);
@@ -116,5 +118,6 @@ void    append_to_map_grid(t_game *game, char *line);
 char **duplicate_matrix(char **matrix);
 int scan_map_characters(t_game *game);
 void flood_fill(t_game *game, char **map_copy, int y, int x);
+void error_exit(const char *message, t_game *game, char *line);
 
 #endif

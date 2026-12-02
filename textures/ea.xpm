@@ -1,0 +1,10 @@
+/* XPM */
+static char *ea_xpm[] = {
+"4 4 2 1",
+"a c #F1C40F",
+"b c #F39C12",
+"abab",
+"baba",
+"abab",
+"baba"
+};

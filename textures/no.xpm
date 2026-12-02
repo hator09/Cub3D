@@ -1,0 +1,10 @@
+/* XPM */
+static char *no_xpm[] = {
+"4 4 2 1",
+"a c #E74C3C",
+"b c #C0392B",
+"abab",
+"baba",
+"abab",
+"baba"
+};

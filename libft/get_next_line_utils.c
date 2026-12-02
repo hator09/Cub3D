@@ -24,7 +24,7 @@ static size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-char	*ft_strdup(const char *src)
+static char	*ft_strdup(const char *src)
 {
 	char	*s;
 	int		len;
